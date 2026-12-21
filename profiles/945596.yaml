@@ -1,0 +1,83 @@
+# ODD dokuman profili - 945596
+# Kullanim:
+#   .venv\Scripts\python.exe build_doc.py validate --profile profiles/945596.yaml
+#   .venv\Scripts\python.exe build_doc.py build --profile profiles/945596.yaml
+# Cikti: builds/945596_ODD_V1.docx
+belge:
+  talep_no: "945596"
+  odd_versiyonu: "V1"
+  gelistirme_sorumlusu: "Berke Şensoy"
+  devreye_alim_kategorisi: "Talep"   # Talep | Hata | Proje | Çözüm
+  kisa_aciklama: >-
+    ORP_V2 945596 - Talep kapsamında ORP_V2 Universe'de bulunan Sabit SMS
+    Yurtdışı Yön Bazlı Raporuna "Donem" Objesi Eklenmesi
+  # cikti_adi: "ozel_dosya_adi.docx"  # opsiyonel: varsayilan kurali ezer
+
+icerik:
+  gereksinim: >-
+    ORP_V2 945596- Talep kapsamında ORP_V2 Universe'de bulunan Sabit SMS
+    Yurtdışı Yön Bazlı Raporuna "Donem" Objesi Eklenmesi
+  fonksiyonel_tanim: >-
+    ORP_V2 945596- Talep kapsamında ORP_V2 Universe'de bulunan Sabit SMS
+    Yurtdışı Yön Bazlı Raporuna "Donem" Objesi Eklenmesi
+
+  yeni_nesneler:
+    aciklama: Aşağıda görüldüğü üzere "Donem" objesi eklenmiştir.
+    gorsel:
+      dosya: shots/processed/945596_yeni_nesneler_01.png
+      genislik_cm: 6.7
+    ekran_aciklama: Aşağıda görüldüğü üzere alanlar Raportt'de sonuç getirmektedir.
+    ekran_gorsel:
+      dosya: shots/processed/945596_yeni_nesneler_02.png
+      genislik_cm: 12.5
+
+  performans_etkisi: "--"
+
+  onkosullar:
+    bagimli: "Hayır"      # Evet | Hayır
+    detay: ""
+
+  canli_adimlar:
+    - sira: 1
+      paket_sql_plsql: ""
+      ortam: "ORACLE DB"
+
+  calistirma_adimlari:
+    - sira: 1
+      paket_sql_plsql: ""
+      ortam: "ORACLE DB"
+
+  kontrol:
+    oncesi_gorsel:
+      dosya: null          # or. shots/inbox/945596_20261221_101500.png
+      genislik_cm: 14
+    sql: |-
+      SELECT
+        VP_SEM_ADTM.TTHIZLISMS_YURTDISI.CHARGING_NUMBER,
+        VP_SEM_ADTM.TTHIZLISMS_YURTDISI.COMPANY_NAME,
+        VP_SEM_ADTM.TTHIZLISMS_YURTDISI.COUNTRY,
+        VP_SEM_ADTM.TTHIZLISMS_YURTDISI.COUNTRY_PREFIX,
+        VP_SEM_ADTM.TTHIZLISMS_YURTDISI.TARIH,
+        VP_SEM_ADTM.TTHIZLISMS_YURTDISI.HOUR,
+        VP_SEM_ADTM.TTHIZLISMS_YURTDISI.TOTAL_ATTEMPTED_COUNT,
+        TO_CHAR(VP_SEM_ADTM.TTHIZLISMS_YURTDISI.TARIH,'YYYYMM')
+      FROM
+        VP_SEM_ADTM.TTHIZLISMS_YURTDISI
+      WHERE
+        TO_CHAR(VP_SEM_ADTM.TTHIZLISMS_YURTDISI.TARIH,'YYYYMM')  =  '202612'
+    oncesi_not: İlgili Query prod'da denenmiştir. Sonuç getirmektedir.
+    sonrasi_not: >-
+      Devreye alım sonrası ilgili objeleri Raportt canlı ortamda görmemiz
+      gerekmektedir.
+    sonrasi_gorsel:
+      dosya: null
+      genislik_cm: 14
+
+  hata_yonetimi: Hatanın detayı ile geri bildirim yapılır.
+
+  rollback:
+    sira: 1
+    aciklama: >-
+      Raportt ortamı kendi sürümünü tuttuğu için Rollback bulunmamaktadır.
+      Gerekli olduğunda Operasyon ekibi rollback yapabilmektedir.
+    ortam: oracleDB

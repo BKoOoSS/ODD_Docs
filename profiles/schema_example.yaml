@@ -1,0 +1,75 @@
+# ---------------------------------------------------------------------------
+# ODD dokuman profili - sema ornegi
+# ---------------------------------------------------------------------------
+# Bu dosya docxtpl sablonunu (templates/odd_template.docx) doldurur.
+# Tum alanlar Pydantic ile dogrulanir (build_doc.py icindeki Profil modeli).
+# Fazladan/yazim hatasi olan anahtar -> dogrulama hatasi (extra=forbid).
+#
+# Akis:
+#   1) python build_doc.py prepare           -> sablonu (yeniden) uretir
+#   2) python build_doc.py validate --profile profiles/ornek.yaml
+#   3) python build_doc.py build    --profile profiles/ornek.yaml
+#
+# Cikti adi kurali: builds/<talep_no>_ODD_<odd_versiyonu>.docx
+# ---------------------------------------------------------------------------
+belge:
+  talep_no: "TALEP-000000"          # zorunlu; cikti adinda kullanilir
+  odd_versiyonu: "V1"               # zorunlu
+  gelistirme_sorumlusu: "Ad Soyad"
+  devreye_alim_kategorisi: "Talep"  # Talep | Hata | Proje | Çözüm
+  kisa_aciklama: "Tek paragraf kisa aciklama."
+  # cikti_adi: "istersen_ozel_ad.docx"
+
+icerik:
+  # --- Gereksinim / Fonksiyonel Tanim -------------------------------------
+  gereksinim: "Gereksinim metni (cok satirli olabilir)."
+  fonksiyonel_tanim: "Fonksiyonel tanim metni."
+
+  # --- Yeni Nesneler -------------------------------------------------------
+  yeni_nesneler:
+    aciklama: "Yeni nesne aciklamasi."
+    gorsel:                         # InlineImage; dosya yoksa alan bos kalir
+      dosya: null                   # or. shots/processed/ekran_01.png
+      genislik_cm: 6.7              # opsiyonel; verilmezse dogal boyut
+    ekran_aciklama: "Ekran goruntusu aciklamasi."
+    ekran_gorsel:
+      dosya: null
+      genislik_cm: 12.5
+
+  # --- Performans / Onkosullar --------------------------------------------
+  performans_etkisi: "--"
+  onkosullar:
+    bagimli: "Hayır"                # Evet | Hayır | "" (bos)
+    detay: ""
+
+  # --- Devreye alim adimlari (tablo satirlari donguyle cogaltilir) --------
+  # "sira" bos birakilirsa 1..n olarak otomatik numaralanir.
+  # Not: YAML 1.1'de "no" anahtari boolean'a donusur; bu yuzden alan adi "sira".
+  canli_adimlar:
+    - paket_sql_plsql: "ornek_paket.sql"
+      ortam: "ORACLE DB"
+  calistirma_adimlari:
+    - paket_sql_plsql: "ornek_calistirma.sql"
+      ortam: "ORACLE DB"
+
+  # --- Kontrol adimlari ----------------------------------------------------
+  kontrol:
+    oncesi_gorsel:
+      dosya: null
+      genislik_cm: 14
+    # cok satirli SQL: |- kullanin; satir sonlari docx'te <w:br/> olur
+    sql: |-
+      SELECT 1
+      FROM   DUAL
+    oncesi_not: "Kontrol oncesi notu."
+    sonrasi_not: "Kontrol sonrasi notu."
+    sonrasi_gorsel:
+      dosya: null
+      genislik_cm: 14
+
+  # --- Hata yonetimi / Rollback -------------------------------------------
+  hata_yonetimi: "Hatanin detayi ile geri bildirim yapilir."
+  rollback:
+    sira: 1
+    aciklama: "Rollback aciklamasi."
+    ortam: "oracleDB"

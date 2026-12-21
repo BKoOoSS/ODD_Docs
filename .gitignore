@@ -1,0 +1,31 @@
+# --- Python -------------------------------------------------------------
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# --- Uretilen belgeler ---------------------------------------------------
+builds/*.docx
+!builds/.gitkeep
+
+# --- Ekran goruntuleri ---------------------------------------------------
+# Pano/yakalama ile gelen ham goruntuler repoya girmez; manifest takip edilir.
+shots/inbox/*.png
+!shots/inbox/.gitkeep
+shots/*.tmp
+shots/manifest.json.tmp
+
+# --- Gecici / kisisel ----------------------------------------------------
+*.tmp
+*.tmp.docx
+*.log
+profil.json
+.env
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# Windows'ta kopya dosyalari
+* - Kopya.docx
+~$*.docx
